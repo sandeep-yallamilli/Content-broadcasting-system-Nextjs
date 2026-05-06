@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --sidebar-width: 260px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  body {
+    @apply text-surface-50 font-sans antialiased;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, theme('colors.surface.950'), rgba(30, 41, 59, 1), rgba(15, 23, 42, 1), theme('colors.surface.900'));
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    background-attachment: fixed;
+  }
+  ::selection { @apply bg-surface-50 text-surface-950; }
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-800 rounded-full; }
+}
+
+/* ── Component classes ────────────────────────────────────────────────────── */
+@layer components {
+  /* Standard card */
+  .glass {
+    @apply bg-surface-900/40 backdrop-blur-md border border-white/10 rounded-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] text-surface-50;
+  }
+  .glass-hover {
+    @apply glass transition-all duration-300 hover:bg-surface-800/50 hover:border-white/20 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] hover:-translate-y-1;
+  }
+
+  /* Gradient text removed to be standard clean */
+  .gradient-text {
+    @apply text-surface-50 font-bold;
+  }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-surface-300 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950;
+  }
+
+  /* Scrollable table wrapper */
+  .table-scroll { @apply overflow-x-auto rounded-md border border-surface-800; }
+
+  /* Page container */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 py-6;
+  }
+  @media (min-width: 640px) {
+    .page-container { @apply px-6; }
+  }
+  @media (min-width: 1024px) {
+    .page-container { @apply px-8; }
+  }
+
+  /* Sidebar nav link */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-surface-400 transition-colors duration-200 text-sm font-medium;
+  }
+  .nav-link:hover {
+    @apply text-surface-50 bg-surface-800/50;
+  }
+  .nav-link.active {
+    @apply text-surface-50 bg-surface-800;
+  }
+
+  /* Form field */
+  .field {
+    @apply w-full bg-surface-950 border border-surface-800 rounded-md px-3 py-2
+           text-surface-50 placeholder-surface-500 transition-colors duration-200 text-sm shadow-sm;
+  }
+  .field:focus {
+    @apply outline-none border-surface-300 ring-1 ring-surface-300;
+  }
+  .field-error {
+    @apply border-danger-500;
+  }
+  .field-error:focus {
+    @apply border-danger-500 ring-danger-500;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-surface-300 focus:ring-offset-2;
+  }
+  .badge-pending  { @apply bg-warning-500/10 text-warning-500 border border-warning-500/20 hover:bg-warning-500/20; }
+  .badge-approved { @apply bg-success-500/10 text-success-500 border border-success-500/20 hover:bg-success-500/20;  }
+  .badge-rejected { @apply bg-danger-500/10 text-danger-500 border border-danger-500/20 hover:bg-danger-500/20;    }
+}
